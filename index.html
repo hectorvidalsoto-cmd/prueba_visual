@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Página de prueba — Index</title>
+        <meta name="description" content="Página HTML de prueba con ejemplo de CSS y JavaScript" />
+        <style>
+            /* CSS mínimo de prueba */
+            :root { --accent: #0ea5e9; --bg: #0f172a; --card: #111827; }
+            html,body{height:100%;}
+            body{
+                margin:0; font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+                background: linear-gradient(180deg, #071024 0%, #0b1220 100%); color:#e6eef6; display:flex; align-items:center; justify-content:center;
+            }
+            .wrap{width:min(980px,94vw); padding:28px;}
+            header{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+            header h1{font-size:1.5rem;margin:0}
+            .card{background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.04); padding:18px; border-radius:12px}
+            .row{display:flex;gap:12px;align-items:center}
+            button{background:var(--accent); color:#042234; border:none; padding:8px 12px; border-radius:8px; cursor:pointer; font-weight:600}
+            footer{opacity:0.7;margin-top:14px;font-size:0.9rem}
+            code{background:rgba(255,255,255,0.03); padding:2px 6px;border-radius:6px;color:#dbeafe}
+        </style>
+    </head>
+    <body>
+        <main class="wrap">
+            <header>
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect width="24" height="24" rx="5" fill="#0ea5e9" />
+                    <path d="M7 12h10" stroke="#052b30" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                <div>
+                    <h1>Página HTML de prueba</h1>
+                    <div style="opacity:.75; font-size:.9rem">Una página sencilla para probar HTML, CSS y JS</div>
+                </div>
+            </header>
+
+            <section class="card" id="app">
+                <p>Bienvenido — pulsa los botones para ver interacción con JavaScript:</p>
+
+                <div class="row" style="margin-top:12px">
+                    <button id="btn-greet">Saludar</button>
+                    <button id="btn-time">Mostrar hora</button>
+                    <button id="btn-color">Cambiar color</button>
+                </div>
+
+                <div id="log" style="margin-top:12px; min-height:48px; color:#bfe6ff"></div>
+
+                <hr style="margin:18px 0; opacity:.06">
+
+                <h3 style="margin:0 0 8px 0">Pequeños ejemplos</h3>
+                <ul>
+                    <li>Viewport correctamente configurado: <code>width=device-width, initial-scale=1.0</code></li>
+                    <li>CSS interno para estilo rápido</li>
+                    <li>JS mínimo que manipula DOM</li>
+                </ul>
+            </section>
+
+            <footer>Creado como archivo de prueba — guarda y ábrelo en tu navegador.</footer>
+        </main>
+
+        <script>
+            // JS de ejemplo — interacción básica
+            const log = (msg) => {
+                const el = document.getElementById('log');
+                el.textContent = msg;
+            }
+
+            document.getElementById('btn-greet').addEventListener('click', ()=>{
+                log('¡Hola! Esto es una prueba de un evento click.');
+            });
+
+            document.getElementById('btn-time').addEventListener('click', ()=>{
+                log('Hora actual: ' + new Date().toLocaleTimeString());
+            });
+
+            document.getElementById('btn-color').addEventListener('click', ()=>{
+                document.body.style.background = 'linear-gradient(180deg,#02233a, #08203a)';
+                log('Color de fondo cambiado.');
+            });
+        </script>
+    </body>
+</html>
